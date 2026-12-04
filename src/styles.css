@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Rajdhani", "Arial Narrow", sans-serif;
+  --color-bg: #07111f;
+  --color-bg-deep: #050c16;
+  --color-surface: #0e1c2f;
+  --color-surface-2: #14304c;
+  --color-line: #1e3d5c;
+  --color-grid: #14324c;
+  --color-fg: #e8f1f8;
+  --color-muted: #8eabc4;
+  --color-primary: #2f9bff;
+  --color-primary-ink: #041426;
+  --color-wing: #c4b5fd;
+  --color-wing-dim: #241b3d;
+  --color-ok: #3ddc97;
+  --color-warn: #f0b429;
+  --color-danger: #ff6b7a;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+}
+
+@layer utilities {
+  .stage {
+    background-color: var(--color-bg-deep);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
