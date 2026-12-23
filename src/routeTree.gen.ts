@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as EnterpriseCapabilityRouteImport } from './routes/enterprise-capability'
+import { Route as ManufacturingAssistanceRouteImport } from './routes/manufacturing-assistance'
 import { Route as PrintPrepRouteImport } from './routes/print-prep'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ValidateRouteImport } from './routes/validate'
@@ -32,6 +33,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const EnterpriseCapabilityRoute = EnterpriseCapabilityRouteImport.update({
   id: '/enterprise-capability',
   path: '/enterprise-capability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManufacturingAssistanceRoute = ManufacturingAssistanceRouteImport.update({
+  id: '/manufacturing-assistance',
+  path: '/manufacturing-assistance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrintPrepRoute = PrintPrepRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
   '/enterprise-capability': typeof EnterpriseCapabilityRoute
+  '/manufacturing-assistance': typeof ManufacturingAssistanceRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
   '/enterprise-capability': typeof EnterpriseCapabilityRoute
+  '/manufacturing-assistance': typeof ManufacturingAssistanceRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
   '/enterprise-capability': typeof EnterpriseCapabilityRoute
+  '/manufacturing-assistance': typeof ManufacturingAssistanceRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/community'
     | '/enterprise-capability'
+    | '/manufacturing-assistance'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/community'
     | '/enterprise-capability'
+    | '/manufacturing-assistance'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/community'
     | '/enterprise-capability'
+    | '/manufacturing-assistance'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommunityRoute: typeof CommunityRoute
   EnterpriseCapabilityRoute: typeof EnterpriseCapabilityRoute
+  ManufacturingAssistanceRoute: typeof ManufacturingAssistanceRoute
   PrintPrepRoute: typeof PrintPrepRoute
   StudioRoute: typeof StudioRoute
   ValidateRoute: typeof ValidateRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/enterprise-capability'
       fullPath: '/enterprise-capability'
       preLoaderRoute: typeof EnterpriseCapabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manufacturing-assistance': {
+      id: '/manufacturing-assistance'
+      path: '/manufacturing-assistance'
+      fullPath: '/manufacturing-assistance'
+      preLoaderRoute: typeof ManufacturingAssistanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/print-prep': {
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRoute,
   EnterpriseCapabilityRoute: EnterpriseCapabilityRoute,
+  ManufacturingAssistanceRoute: ManufacturingAssistanceRoute,
   PrintPrepRoute: PrintPrepRoute,
   StudioRoute: StudioRoute,
   ValidateRoute: ValidateRoute,
