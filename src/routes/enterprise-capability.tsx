@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Building2, Factory, GraduationCap, Layers, Search } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -32,7 +32,7 @@ function EnterpriseCapability() {
               <p className="mt-2 text-xl font-display text-primary">Discover. Connect. Leverage.</p>
               <p className="mt-2 text-muted">Manufacturing resources, materials and workforce across the enterprise.</p>
             </div>
-            <Pill tone="warn">Synthetic demonstration</Pill>
+            <div className="flex flex-col items-start gap-2"><Pill tone="warn">Synthetic demonstration</Pill><Link to="/manufacturing-assistance" className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-sm font-semibold">Request Manufacturing Assistance</Link></div>
           </div>
           <p className="mt-4 text-sm text-muted">Locations, quantities, costs and personnel counts shown here are fictional. No live installation inventory or operational readiness data is connected.</p>
         </section>
