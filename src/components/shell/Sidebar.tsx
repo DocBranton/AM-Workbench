@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FolderOpen, Home, Library, PenTool, Printer, ShieldCheck, Users, X } from "lucide-react";
+import { FolderOpen, Home, Library, Factory, PenTool, Printer, ShieldCheck, Users, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { LIBRARY_ID } from "@/lib/components/register";
 import { cn } from "@/lib/cn";
@@ -8,6 +8,7 @@ const workspace = [
   { to: "/", label: "Home", icon: Home },
   { to: "/community", label: "Community", icon: Users },
   { to: "/work", label: "My Work", icon: FolderOpen },
+  { to: "/enterprise-capability", label: "Enterprise Capability View", icon: Factory },
 ] as const;
 
 const tools = [
@@ -66,7 +67,7 @@ function Item({
   active,
   onClose,
 }: {
-  to: "/" | "/community" | "/work" | "/studio" | "/validate" | "/print-prep";
+  to: "/" | "/community" | "/work" | "/studio" | "/validate" | "/print-prep" | "/enterprise-capability";
   label: string;
   icon: typeof Home;
   active: boolean;

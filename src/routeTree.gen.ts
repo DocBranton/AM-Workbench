@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as EnterpriseCapabilityRouteImport } from './routes/enterprise-capability'
 import { Route as PrintPrepRouteImport } from './routes/print-prep'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ValidateRouteImport } from './routes/validate'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnterpriseCapabilityRoute = EnterpriseCapabilityRouteImport.update({
+  id: '/enterprise-capability',
+  path: '/enterprise-capability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrintPrepRoute = PrintPrepRouteImport.update({
@@ -62,6 +68,7 @@ const ProjectIdRoute = ProjectIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
+  '/enterprise-capability': typeof EnterpriseCapabilityRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
+  '/enterprise-capability': typeof EnterpriseCapabilityRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/community': typeof CommunityRoute
+  '/enterprise-capability': typeof EnterpriseCapabilityRoute
   '/print-prep': typeof PrintPrepRoute
   '/studio': typeof StudioRoute
   '/validate': typeof ValidateRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/community'
+    | '/enterprise-capability'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/community'
+    | '/enterprise-capability'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/community'
+    | '/enterprise-capability'
     | '/print-prep'
     | '/studio'
     | '/validate'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommunityRoute: typeof CommunityRoute
+  EnterpriseCapabilityRoute: typeof EnterpriseCapabilityRoute
   PrintPrepRoute: typeof PrintPrepRoute
   StudioRoute: typeof StudioRoute
   ValidateRoute: typeof ValidateRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enterprise-capability': {
+      id: '/enterprise-capability'
+      path: '/enterprise-capability'
+      fullPath: '/enterprise-capability'
+      preLoaderRoute: typeof EnterpriseCapabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/print-prep': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRoute,
+  EnterpriseCapabilityRoute: EnterpriseCapabilityRoute,
   PrintPrepRoute: PrintPrepRoute,
   StudioRoute: StudioRoute,
   ValidateRoute: ValidateRoute,

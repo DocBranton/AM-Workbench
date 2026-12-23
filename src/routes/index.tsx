@@ -40,6 +40,7 @@ function Home() {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link to="/studio" className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 font-semibold text-primary-ink">Start my own project</Link>
               <Link to="/community" search={{ category: "" }} className="inline-flex min-h-11 items-center rounded-md border border-line px-4 font-semibold">Browse the gallery</Link>
+              <Link to="/enterprise-capability" className="inline-flex min-h-11 items-center rounded-md border border-line px-4 font-semibold">Enterprise Capability View</Link>
             </div>
           </div>
           <img src="/gallery/hero.jpg" alt="Two-piece aluminum mounting bracket" className="h-full max-h-96 w-full object-cover lg:max-h-none" />
