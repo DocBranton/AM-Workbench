@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FolderOpen, Home, PenTool, Printer, ShieldCheck, Users, X } from "lucide-react";
+import { FolderOpen, Home, Library, PenTool, Printer, ShieldCheck, Users, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { LIBRARY_ID } from "@/lib/components/register";
 import { cn } from "@/lib/cn";
 
 const workspace = [
@@ -38,6 +39,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           ))}
         </Group>
         <Group label="Tools">
+          <Link to="/project/$id" params={{ id: LIBRARY_ID }} onClick={onClose} className={cn("flex min-h-11 items-center gap-3 rounded-md px-3 text-sm", path === "/project/" + LIBRARY_ID ? "bg-surface-2 text-primary" : "text-fg hover:bg-surface-2")}><Library className="size-4" /> Component Library</Link>
           {tools.map((item) => (
             <Item key={item.to} to={item.to} label={item.label} icon={item.icon} active={path === item.to} onClose={onClose} />
           ))}

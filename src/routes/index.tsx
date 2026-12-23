@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { statusLabel } from "@/lib/cad/catalog";
 import { useCad } from "@/lib/cad/store";
 import { AppShell } from "@/components/shell/AppShell";
+import { EXPERIMENT_ID, EXPERIMENT_NAME } from "@/lib/components/register";
 import { GalleryCard } from "@/components/GalleryCard";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -58,6 +59,11 @@ function Home() {
             <Link to="/work" className="min-h-11 text-sm text-primary">View all my projects</Link>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
+            <Link to="/project/$id" params={{ id: EXPERIMENT_ID }} className="rounded-md border border-line bg-surface p-4 hover:border-primary">
+              <p className="text-xs tracking-widest text-muted uppercase">Concept project</p>
+              <h3 className="font-display text-2xl">{EXPERIMENT_NAME}</h3>
+              <p className="text-sm text-primary">Make vs. Buy · Component register</p>
+            </Link>
             {projects.map((project) => (
               <Link key={project.id} to="/project/$id" params={{ id: project.id }} className="rounded-md border border-line bg-surface p-4 hover:border-primary">
                 <p className="text-xs tracking-widest text-muted uppercase">{project.sourceLabel}</p>
